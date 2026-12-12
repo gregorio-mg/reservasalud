@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E036 · repo=gregorio-mg/reservasalud · rama=main · commit=4478f98 · hora=2026-12-12T17:34:13Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":29371745,"name":"main protegida","target":"branch","source_type":"Repository","source":"gregorio-mg/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5ZDuKrzgHALWE","_links":{"self":{"href":"https://api.github.com/repos/gregorio-mg/reservasalud/rulesets/29371745"},"html":{"href":"https://github.com/gregorio-mg/reservasalud/rules/29371745"}},"created_at":"2026-12-12T18:20:01.708+01:00","updated_at":"2026-12-12T18:20:01.728+01:00"}]
+== CÓDIGO DE SALIDA: 0
