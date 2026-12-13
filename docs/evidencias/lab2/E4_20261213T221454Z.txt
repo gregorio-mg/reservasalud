@@ -1,0 +1,12 @@
+== EVIDENCIA E4 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=docs/radiografia-inicial · commit=d71c506 · hora=2026-12-13T22:14:54Z
+== QUÉ DEMUESTRA: Secretos o credenciales hardcodeadas en el código e historial
+== ORDEN: bash -c git grep -n -E "(password|secret|token|api_key|smtp|reservasalud:)" src/ || true
+
+src/citas_api/servicio_citas.py:8:import smtplib
+src/citas_api/servicio_citas.py:33:            "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud",
+src/citas_api/servicio_citas.py:36:        self.smtp_host = os.environ.get("SMTP_HOST", "localhost")
+src/citas_api/servicio_citas.py:37:        self.smtp_port = int(os.environ.get("SMTP_PORT", "11025"))
+src/citas_api/servicio_citas.py:131:        s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
+src/citas_api/servicio_citas.py:172:        s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
+
+== CÓDIGO DE SALIDA: 0

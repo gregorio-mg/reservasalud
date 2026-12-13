@@ -5,3 +5,6 @@
 | E1 | Versiones del equipo | [E1_20261212T173407Z.txt](E1_20261212T173407Z.txt) | `4478f98` |  |
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261212T173409Z.txt](E2_20261212T173409Z.txt) | `718abe4` |  |
 | E2b | Ruleset activo en el repositorio | [E2b_20261212T173413Z.txt](E2b_20261212T173413Z.txt) | `4478f98` |  |
+| E3 | Smells y deuda detectados en el punto de partida (Ruff) | [E3_20261213T221453Z.txt](E3_20261213T221453Z.txt) | `d71c506` |  |
+| E4 | Secretos o credenciales hardcodeadas en el código e historial | [E4_20261213T221454Z.txt](E4_20261213T221454Z.txt) | `d71c506` |  |
+| E5 | Dependencias iniciales y vulnerabilidad conocida (python-multipart 0.0.17) | [E5_20261213T221454Z.txt](E5_20261213T221454Z.txt) | `d71c506` |  |
