@@ -100,3 +100,19 @@ Línea base medida en el punto de partida (versión `0.9.0` heredada):
 ## 14. Mejora continua y revisión · Lab 2
 - **Frecuencia de revisión:** Al cierre de cada laboratorio (Labs 2 a 5) y tras cualquier incidente de calidad o seguridad.
 - **Aprobación e historial:** Toda modificación del Plan de ACS se tramita mediante Pull Request revisado y aprobado, quedando trazada en la tabla de versiones superior y en el historial de Git de `docs/quality/PLAN-ACS.md`.
+
+---
+
+## 9. Cierre y resultados medidos (Versión v1.0)
+
+Tras completar las pruebas de caracterización, la refactorización en arquitectura en capas (`ADR-0002`) y la activación de los Quality Gates `G0`–`G3` (`ADR-0003`), el estado verificado del sistema frente a la línea base (`v0.1`) es:
+
+| Métrica | Línea base (`v0.1`) | Resultado final (`v1.0`) | Evidencia |
+|---|---|---|---|
+| Hallazgos Ruff (`ruff check .` / calidad del proyecto) | 53 hallazgos (`--select ALL`) | 0 hallazgos (`ruff check .`) | `E3` → `E13` |
+| Pruebas automatizadas | 0 pruebas | 28 pruebas (24 caracterización + 4 unitarias) | `E6`, `E8` |
+| Cobertura de líneas en `src/` | 0 % | 99 % global (100 % en `dominio`, `aplicacion`, `api`) | `E7` → `E8` |
+| Contratos de arquitectura (`import-linter`) | Sin contratos (monolito) | 3 contratos cumplidos, 0 rotos | `E9` |
+| Secretos hardcodeados | 1 (`servicio_citas.py:33`) | 0 secretos (`gitleaks` + `.semgrep/`) | `E4` → `E10` |
+| Vulnerabilidades altas/críticas en dependencias | 1 (`python-multipart==0.0.17`) | 0 vulnerabilidades (`Trivy` en verde) | `E5` → `E11`, `E12` |
+| Quality Gate SonarQube Cloud (`G2`) | Sin analizar | Passed (`Sonar way`) | `E12` |
