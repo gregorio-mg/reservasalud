@@ -1,0 +1,8 @@
+== EVIDENCIA E12 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=docs/cierre-lab2 · commit=e2b9a9b · hora=2026-12-13T23:02:09Z
+== QUÉ DEMUESTRA: Ejecuciones del pipeline Calidad (G1 y G2) en verde
+== ORDEN: gh run list --workflow calidad.yml --limit 5
+
+completed	success	ci: quality gates G0-G3 (pre-commit, SonarCloud, Semgrep, Trivy, CODE…	Calidad	main	push	49175697479	1m36s	2026-12-13T22:57:57Z
+completed	success	ci: quality gates G0-G3 (pre-commit, SonarCloud, Semgrep, Trivy, CODEOWNERS)	Calidad	chore/quality-gates	pull_request	49174915374	1m19s	2026-12-13T22:50:15Z
+
+== CÓDIGO DE SALIDA: 0

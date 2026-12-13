@@ -1,0 +1,7 @@
+== EVIDENCIA E13 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=docs/cierre-lab2 · commit=e2b9a9b · hora=2026-12-13T23:02:45Z
+== QUÉ DEMUESTRA: Validación de calidad del código (Ruff) tras refactorización y gates
+== ORDEN: ruff check .
+
+All checks passed!
+
+== CÓDIGO DE SALIDA: 0

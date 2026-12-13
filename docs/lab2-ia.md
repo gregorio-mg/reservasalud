@@ -2,7 +2,6 @@ He leído la política de uso de IA de la asignatura.
 
 # Declaración de uso de IA · Lab 2 · E036
 
-No he usado IA.
 
 <!--
 Si usáis IA: borrad la línea «No he usado IA.» y copiad el bloque de abajo una vez por cada uso,
