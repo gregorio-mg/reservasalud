@@ -10,3 +10,5 @@
 | E5 | Dependencias iniciales y vulnerabilidad conocida (python-multipart 0.0.17) | [E5_20261213T221454Z.txt](E5_20261213T221454Z.txt) | `d71c506` |  |
 | E6 | Suite de caracterización con EP y BVA en verde | [E6_20261213T222141Z.txt](E6_20261213T222141Z.txt) | `1c98a98` |  |
 | E7 | Cobertura inicial sobre el código heredado | [E7_20261213T222147Z.txt](E7_20261213T222147Z.txt) | `1c98a98` |  |
+| E8 | Suite completa (unitarias + caracterización) con cobertura >= 80% tras refactorización | [E8_20261213T222938Z.txt](E8_20261213T222938Z.txt) | `279f099` |  |
+| E9 | Contratos de arquitectura verificados con import-linter | [E9_20261213T222943Z.txt](E9_20261213T222943Z.txt) | `279f099` |  |
