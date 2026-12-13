@@ -1,0 +1,41 @@
+== EVIDENCIA E6 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=test/caracterizacion-ep-bva · commit=1c98a98 · hora=2026-12-13T22:21:41Z
+== QUÉ DEMUESTRA: Suite de caracterización con EP y BVA en verde
+== ORDEN: .venv/bin/pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/Gregorio/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/Gregorio/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.10, anyio-4.16.0, cov-7.1.0
+collecting ... collected 24 items
+
+tests/caracterizacion/test_caracterizacion_api.py::test_salud_devuelve_ok PASSED [  4%]
+tests/caracterizacion/test_caracterizacion_api.py::test_especialidades_devuelve_catalogo_y_duraciones PASSED [  8%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_por_especialidad_calcula_duracion_y_asigna_medico[cardiologia-45-Dra. Luc\xeda Ferrer] PASSED [ 12%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_por_especialidad_calcula_duracion_y_asigna_medico[dermatologia-30-Dr. Pablo Santos] PASSED [ 16%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_por_especialidad_calcula_duracion_y_asigna_medico[medicina_general-30-Dr. Javier Ortega] PASSED [ 20%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_fronteras_horario_y_minutos[7-45-422] PASSED [ 25%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_fronteras_horario_y_minutos[8-0-201] PASSED [ 29%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_fronteras_horario_y_minutos[12-15-201] PASSED [ 33%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_fronteras_horario_y_minutos[12-10-422] PASSED [ 37%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_fronteras_horario_y_minutos[19-30-201] PASSED [ 41%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_fronteras_horario_y_minutos[19-45-422] PASSED [ 45%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_telefonos_invalidos[] PASSED [ 50%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_telefonos_invalidos[12345678] PASSED [ 54%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_telefonos_invalidos[abcdefghi] PASSED [ 58%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_acepta_telefono_de_9_digitos_con_espacios PASSED [ 62%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_especialidad_desconocida PASSED [ 66%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_paciente_vacio PASSED [ 70%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_fecha_malformada_o_en_pasado PASSED [ 75%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_rechaza_fin_de_semana PASSED [ 79%]
+tests/caracterizacion/test_caracterizacion_api.py::test_reservar_asigna_siguiente_profesional_y_devuelve_409_si_todos_ocupados PASSED [ 83%]
+tests/caracterizacion/test_caracterizacion_api.py::test_cancelar_cita_con_mas_de_24h_envia_sms_y_libera_hueco PASSED [ 87%]
+tests/caracterizacion/test_caracterizacion_api.py::test_cancelar_cita_inexistente_devuelve_404 PASSED [ 91%]
+tests/caracterizacion/test_caracterizacion_api.py::test_historial_paciente_devuelve_citas_ordenadas_y_refleja_cancelacion PASSED [ 95%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [100%]
+
+============================== 24 passed in 4.83s ==============================
+
+== CÓDIGO DE SALIDA: 0

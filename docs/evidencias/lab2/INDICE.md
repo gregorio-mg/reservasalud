@@ -8,3 +8,5 @@
 | E3 | Smells y deuda detectados en el punto de partida (Ruff) | [E3_20261213T221453Z.txt](E3_20261213T221453Z.txt) | `d71c506` |  |
 | E4 | Secretos o credenciales hardcodeadas en el código e historial | [E4_20261213T221454Z.txt](E4_20261213T221454Z.txt) | `d71c506` |  |
 | E5 | Dependencias iniciales y vulnerabilidad conocida (python-multipart 0.0.17) | [E5_20261213T221454Z.txt](E5_20261213T221454Z.txt) | `d71c506` |  |
+| E6 | Suite de caracterización con EP y BVA en verde | [E6_20261213T222141Z.txt](E6_20261213T222141Z.txt) | `1c98a98` |  |
+| E7 | Cobertura inicial sobre el código heredado | [E7_20261213T222147Z.txt](E7_20261213T222147Z.txt) | `1c98a98` |  |
