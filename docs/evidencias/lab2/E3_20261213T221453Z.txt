@@ -1,0 +1,646 @@
+== EVIDENCIA E3 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=docs/radiografia-inicial · commit=d71c506 · hora=2026-12-13T22:14:53Z
+== QUÉ DEMUESTRA: Smells y deuda detectados en el punto de partida (Ruff)
+== ORDEN: .venv/bin/ruff check --select ALL src/
+
+warning: `incorrect-blank-line-before-class` (D203) and `blank-line-before-class` (D211) are incompatible. Ignoring `incorrect-blank-line-before-class`.
+warning: `multi-line-summary-first-line` (D212) and `multi-line-summary-second-line` (D213) are incompatible. Ignoring `multi-line-summary-second-line`.
+CPY001 Missing copyright notice at top of file
+--> src/citas_api/__init__.py:1:1
+
+D104 Missing docstring in public package
+--> src/citas_api/__init__.py:1:1
+
+CPY001 Missing copyright notice at top of file
+--> src/citas_api/dominio/__init__.py:1:1
+
+CPY001 Missing copyright notice at top of file
+--> src/citas_api/dominio/agenda.py:1:1
+
+CPY001 Missing copyright notice at top of file
+--> src/citas_api/main.py:1:1
+
+D101 Missing docstring in public class
+  --> src/citas_api/main.py:12:7
+   |
+12 | class SolicitudCita(BaseModel):
+   |       ^^^^^^^^^^^^^
+13 |     paciente: str
+14 |     telefono: str
+   |
+
+ANN201 Missing return type annotation for public function `salud`
+  --> src/citas_api/main.py:20:5
+   |
+19 | @app.get("/salud")
+20 | def salud():
+   |     ^^^^^
+21 |     return {"estado": "ok"}
+   |
+help: Add return type annotation
+
+D103 Missing docstring in public function
+  --> src/citas_api/main.py:20:5
+   |
+19 | @app.get("/salud")
+20 | def salud():
+   |     ^^^^^
+21 |     return {"estado": "ok"}
+   |
+
+ANN201 Missing return type annotation for public function `especialidades`
+  --> src/citas_api/main.py:25:5
+   |
+24 | @app.get("/especialidades")
+25 | def especialidades():
+   |     ^^^^^^^^^^^^^^
+26 |     return [{"especialidad": e, "duracion_min": d} for e, d in DURACIONES.items()]
+   |
+help: Add return type annotation
+
+D103 Missing docstring in public function
+  --> src/citas_api/main.py:25:5
+   |
+24 | @app.get("/especialidades")
+25 | def especialidades():
+   |     ^^^^^^^^^^^^^^
+26 |     return [{"especialidad": e, "duracion_min": d} for e, d in DURACIONES.items()]
+   |
+
+ANN201 Missing return type annotation for public function `reservar`
+  --> src/citas_api/main.py:30:5
+   |
+29 | @app.post("/citas", status_code=201)
+30 | def reservar(solicitud: SolicitudCita):
+   |     ^^^^^^^^
+31 |     return servicio.reservar(solicitud.model_dump())
+   |
+help: Add return type annotation
+
+D103 Missing docstring in public function
+  --> src/citas_api/main.py:30:5
+   |
+29 | @app.post("/citas", status_code=201)
+30 | def reservar(solicitud: SolicitudCita):
+   |     ^^^^^^^^
+31 |     return servicio.reservar(solicitud.model_dump())
+   |
+
+ANN201 Missing return type annotation for public function `cancelar`
+  --> src/citas_api/main.py:35:5
+   |
+34 | @app.delete("/citas/{cita_id}", status_code=204)
+35 | def cancelar(cita_id: int):
+   |     ^^^^^^^^
+36 |     servicio.cancelar(cita_id)
+37 |     return Response(status_code=204)
+   |
+help: Add return type annotation
+
+D103 Missing docstring in public function
+  --> src/citas_api/main.py:35:5
+   |
+34 | @app.delete("/citas/{cita_id}", status_code=204)
+35 | def cancelar(cita_id: int):
+   |     ^^^^^^^^
+36 |     servicio.cancelar(cita_id)
+37 |     return Response(status_code=204)
+   |
+
+ANN201 Missing return type annotation for public function `historial`
+  --> src/citas_api/main.py:41:5
+   |
+40 | @app.get("/pacientes/{telefono}/citas")
+41 | def historial(telefono: str):
+   |     ^^^^^^^^^
+42 |     return servicio.historial(telefono)
+   |
+help: Add return type annotation
+
+D103 Missing docstring in public function
+  --> src/citas_api/main.py:41:5
+   |
+40 | @app.get("/pacientes/{telefono}/citas")
+41 | def historial(telefono: str):
+   |     ^^^^^^^^^
+42 |     return servicio.historial(telefono)
+   |
+
+CPY001 Missing copyright notice at top of file
+--> src/citas_api/servicio_citas.py:1:1
+
+D101 Missing docstring in public class
+  --> src/citas_api/servicio_citas.py:29:7
+   |
+29 | class ServicioCitas:
+   |       ^^^^^^^^^^^^^
+30 |     def __init__(self):
+31 |         url = os.environ.get(
+   |
+
+ANN204 Missing return type annotation for special method `__init__`
+  --> src/citas_api/servicio_citas.py:30:9
+   |
+29 | class ServicioCitas:
+30 |     def __init__(self):
+   |         ^^^^^^^^
+31 |         url = os.environ.get(
+32 |             "DATABASE_URL",
+   |
+help: Add return type annotation: `None`
+   |
+29 | class ServicioCitas:
+   -     def __init__(self):
+30 +     def __init__(self) -> None:
+31 |         url = os.environ.get(
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+D107 Missing docstring in `__init__`
+  --> src/citas_api/servicio_citas.py:30:9
+   |
+29 | class ServicioCitas:
+30 |     def __init__(self):
+   |         ^^^^^^^^
+31 |         url = os.environ.get(
+32 |             "DATABASE_URL",
+   |
+
+ANN201 Missing return type annotation for public function `crear_tablas`
+  --> src/citas_api/servicio_citas.py:40:9
+   |
+38 |         self.crear_tablas()
+39 |
+40 |     def crear_tablas(self):
+   |         ^^^^^^^^^^^^
+41 |         with self.engine.begin() as conn:
+42 |             conn.execute(
+   |
+help: Add return type annotation: `None`
+   |
+39 |
+   -     def crear_tablas(self):
+40 +     def crear_tablas(self) -> None:
+41 |         with self.engine.begin() as conn:
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+D102 Missing docstring in public method
+  --> src/citas_api/servicio_citas.py:40:9
+   |
+38 |         self.crear_tablas()
+39 |
+40 |     def crear_tablas(self):
+   |         ^^^^^^^^^^^^
+41 |         with self.engine.begin() as conn:
+42 |             conn.execute(
+   |
+
+COM812 [*] Trailing comma missing
+  --> src/citas_api/servicio_citas.py:46:51
+   |
+44 |                     "CREATE TABLE IF NOT EXISTS profesionales ("
+45 |                     " id SERIAL PRIMARY KEY, nombre TEXT NOT NULL,"
+46 |                     " especialidad TEXT NOT NULL)"
+   |                                                   ^
+47 |                 )
+48 |             )
+   |
+help: Add trailing comma
+   |
+45 |                     " id SERIAL PRIMARY KEY, nombre TEXT NOT NULL,"
+   -                     " especialidad TEXT NOT NULL)"
+46 +                     " especialidad TEXT NOT NULL)",
+47 |                 )
+   |
+
+COM812 [*] Trailing comma missing
+  --> src/citas_api/servicio_citas.py:47:18
+   |
+45 |                     " id SERIAL PRIMARY KEY, nombre TEXT NOT NULL,"
+46 |                     " especialidad TEXT NOT NULL)"
+47 |                 )
+   |                  ^
+48 |             )
+49 |             conn.execute(
+   |
+help: Add trailing comma
+   |
+46 |                     " especialidad TEXT NOT NULL)"
+   -                 )
+47 +                 ),
+48 |             )
+   |
+
+COM812 [*] Trailing comma missing
+  --> src/citas_api/servicio_citas.py:56:86
+   |
+54 |                     " paciente TEXT NOT NULL, telefono TEXT NOT NULL,"
+55 |                     " especialidad TEXT NOT NULL, inicio TIMESTAMP NOT NULL,"
+56 |                     " fin TIMESTAMP NOT NULL, estado TEXT NOT NULL DEFAULT 'activa')"
+   |                                                                                      ^
+57 |                 )
+58 |             )
+   |
+help: Add trailing comma
+   |
+55 |                     " especialidad TEXT NOT NULL, inicio TIMESTAMP NOT NULL,"
+   -                     " fin TIMESTAMP NOT NULL, estado TEXT NOT NULL DEFAULT 'activa')"
+56 +                     " fin TIMESTAMP NOT NULL, estado TEXT NOT NULL DEFAULT 'activa')",
+57 |                 )
+   |
+
+COM812 [*] Trailing comma missing
+  --> src/citas_api/servicio_citas.py:57:18
+   |
+55 |                     " especialidad TEXT NOT NULL, inicio TIMESTAMP NOT NULL,"
+56 |                     " fin TIMESTAMP NOT NULL, estado TEXT NOT NULL DEFAULT 'activa')"
+57 |                 )
+   |                  ^
+58 |             )
+59 |             n = conn.execute(text("SELECT count(*) FROM profesionales")).scalar()
+   |
+help: Add trailing comma
+   |
+56 |                     " fin TIMESTAMP NOT NULL, estado TEXT NOT NULL DEFAULT 'activa')"
+   -                 )
+57 +                 ),
+58 |             )
+   |
+
+C901 `reservar` is too complex (13 > 10)
+  --> src/citas_api/servicio_citas.py:67:9
+   |
+65 |                     )
+66 |
+67 |     def reservar(self, datos):
+   |         ^^^^^^^^
+68 |         esp = datos.get("especialidad")
+69 |         if esp not in DURACIONES:
+   |
+
+ANN201 Missing return type annotation for public function `reservar`
+  --> src/citas_api/servicio_citas.py:67:9
+   |
+65 |                     )
+66 |
+67 |     def reservar(self, datos):
+   |         ^^^^^^^^
+68 |         esp = datos.get("especialidad")
+69 |         if esp not in DURACIONES:
+   |
+help: Add return type annotation
+
+PLR0912 Too many branches (13 > 12)
+  --> src/citas_api/servicio_citas.py:67:9
+   |
+65 |                     )
+66 |
+67 |     def reservar(self, datos):
+   |         ^^^^^^^^
+68 |         esp = datos.get("especialidad")
+69 |         if esp not in DURACIONES:
+   |
+
+D102 Missing docstring in public method
+  --> src/citas_api/servicio_citas.py:67:9
+   |
+65 |                     )
+66 |
+67 |     def reservar(self, datos):
+   |         ^^^^^^^^
+68 |         esp = datos.get("especialidad")
+69 |         if esp not in DURACIONES:
+   |
+
+ANN001 Missing type annotation for function argument `datos`
+  --> src/citas_api/servicio_citas.py:67:24
+   |
+65 |                     )
+66 |
+67 |     def reservar(self, datos):
+   |                        ^^^^^
+68 |         esp = datos.get("especialidad")
+69 |         if esp not in DURACIONES:
+   |
+
+PLR2004 Magic value used in comparison, consider replacing `9` with a constant variable
+  --> src/citas_api/servicio_citas.py:74:68
+   |
+72 |             raise HTTPException(status_code=422, detail="Faltan datos del paciente")
+73 |         tel = datos["telefono"].replace(" ", "")
+74 |         if not tel.lstrip("+").isdigit() or len(tel.lstrip("+")) < 9:
+   |                                                                    ^
+75 |             raise HTTPException(status_code=422, detail="Teléfono no válido")
+76 |         try:
+   |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+  --> src/citas_api/servicio_citas.py:79:13
+   |
+77 |             inicio = datetime.fromisoformat(datos.get("inicio", ""))
+78 |         except ValueError:
+79 |             raise HTTPException(status_code=422, detail="Fecha no válida")
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+80 |         if inicio < datetime.now():
+81 |             raise HTTPException(status_code=422, detail="No se puede reservar en el pasado")
+   |
+
+DTZ005 `datetime.datetime.now()` called without a `tz` argument
+  --> src/citas_api/servicio_citas.py:80:21
+   |
+78 |         except ValueError:
+79 |             raise HTTPException(status_code=422, detail="Fecha no válida")
+80 |         if inicio < datetime.now():
+   |                     ^^^^^^^^^^^^^^
+81 |             raise HTTPException(status_code=422, detail="No se puede reservar en el pasado")
+82 |         if inicio.weekday() >= 5:
+   |
+help: Pass a `datetime.timezone` object to the `tz` parameter
+
+PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable
+  --> src/citas_api/servicio_citas.py:82:32
+   |
+80 |         if inicio < datetime.now():
+81 |             raise HTTPException(status_code=422, detail="No se puede reservar en el pasado")
+82 |         if inicio.weekday() >= 5:
+   |                                ^
+83 |             raise HTTPException(status_code=422, detail="La consulta no abre en fin de semana")
+84 |         if inicio.minute % 15 != 0 or inicio.second != 0:
+   |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:103:65
+    |
+101 |                     text(
+102 |                         "SELECT count(*) FROM citas WHERE profesional_id = :p"
+103 |                         " AND inicio = :i AND estado = 'activa'"
+    |                                                                 ^
+104 |                     ),
+105 |                     {"p": p.id, "i": inicio},
+    |
+help: Add trailing comma
+    |
+102 |                         "SELECT count(*) FROM citas WHERE profesional_id = :p"
+    -                         " AND inicio = :i AND estado = 'activa'"
+103 +                         " AND inicio = :i AND estado = 'activa'",
+104 |                     ),
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:115:82
+    |
+113 |                 text(
+114 |                     "INSERT INTO citas (profesional_id, paciente, telefono, especialidad,"
+115 |                     " inicio, fin) VALUES (:p, :pa, :t, :e, :i, :f) RETURNING id"
+    |                                                                                  ^
+116 |                 ),
+117 |                 {"p": elegido.id, "pa": datos["paciente"], "t": tel, "e": esp,
+    |
+help: Add trailing comma
+    |
+114 |                     "INSERT INTO citas (profesional_id, paciente, telefono, especialidad,"
+    -                     " inicio, fin) VALUES (:p, :pa, :t, :e, :i, :f) RETURNING id"
+115 +                     " inicio, fin) VALUES (:p, :pa, :t, :e, :i, :f) RETURNING id",
+116 |                 ),
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:129:40
+    |
+127 |             "ReservaSalud: cita de " + esp + " el " + inicio.strftime("%d/%m/%Y")
+128 |             + " a las " + inicio.strftime("%H:%M") + " con " + elegido.nombre
+129 |             + ". Ref. " + str(nuevo_id)
+    |                                        ^
+130 |         )
+131 |         s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
+    |
+help: Add trailing comma
+    |
+128 |             + " a las " + inicio.strftime("%H:%M") + " con " + elegido.nombre
+    -             + ". Ref. " + str(nuevo_id)
+129 +             + ". Ref. " + str(nuevo_id),
+130 |         )
+    |
+
+ANN201 Missing return type annotation for public function `cancelar`
+   --> src/citas_api/servicio_citas.py:143:9
+    |
+141 |         }
+142 |
+143 |     def cancelar(self, cita_id):
+    |         ^^^^^^^^
+144 |         with self.engine.begin() as conn:
+145 |             fila = conn.execute(
+    |
+help: Add return type annotation: `None`
+    |
+142 |
+    -     def cancelar(self, cita_id):
+143 +     def cancelar(self, cita_id) -> None:
+144 |         with self.engine.begin() as conn:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+D102 Missing docstring in public method
+   --> src/citas_api/servicio_citas.py:143:9
+    |
+141 |         }
+142 |
+143 |     def cancelar(self, cita_id):
+    |         ^^^^^^^^
+144 |         with self.engine.begin() as conn:
+145 |             fila = conn.execute(
+    |
+
+ANN001 Missing type annotation for function argument `cita_id`
+   --> src/citas_api/servicio_citas.py:143:24
+    |
+141 |         }
+142 |
+143 |     def cancelar(self, cita_id):
+    |                        ^^^^^^^
+144 |         with self.engine.begin() as conn:
+145 |             fila = conn.execute(
+    |
+
+DTZ005 `datetime.datetime.now()` called without a `tz` argument
+   --> src/citas_api/servicio_citas.py:153:30
+    |
+151 |             if fila.estado != "activa":
+152 |                 raise HTTPException(status_code=409, detail="La cita ya estaba cancelada")
+153 |             if fila.inicio < datetime.now():
+    |                              ^^^^^^^^^^^^^^
+154 |                 raise HTTPException(status_code=409, detail="La cita ya ha pasado")
+155 |             if fila.inicio - datetime.now() < timedelta(hours=24):
+    |
+help: Pass a `datetime.timezone` object to the `tz` parameter
+
+DTZ005 `datetime.datetime.now()` called without a `tz` argument
+   --> src/citas_api/servicio_citas.py:155:30
+    |
+153 |             if fila.inicio < datetime.now():
+154 |                 raise HTTPException(status_code=409, detail="La cita ya ha pasado")
+155 |             if fila.inicio - datetime.now() < timedelta(hours=24):
+    |                              ^^^^^^^^^^^^^^
+156 |                 raise HTTPException(
+157 |                     status_code=409, detail="Solo se puede cancelar con 24 horas de antelación"
+    |
+help: Pass a `datetime.timezone` object to the `tz` parameter
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:157:96
+    |
+155 |             if fila.inicio - datetime.now() < timedelta(hours=24):
+156 |                 raise HTTPException(
+157 |                     status_code=409, detail="Solo se puede cancelar con 24 horas de antelación"
+    |                                                                                                ^
+158 |                 )
+159 |             conn.execute(
+    |
+help: Add trailing comma
+    |
+156 |                 raise HTTPException(
+    -                     status_code=409, detail="Solo se puede cancelar con 24 horas de antelación"
+157 +                     status_code=409, detail="Solo se puede cancelar con 24 horas de antelación",
+158 |                 )
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:160:94
+    |
+158 |                 )
+159 |             conn.execute(
+160 |                 text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id}
+    |                                                                                              ^
+161 |             )
+    |
+help: Add trailing comma
+    |
+159 |             conn.execute(
+    -                 text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id}
+160 +                 text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id},
+161 |             )
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:170:39
+    |
+168 |             "ReservaSalud: se ha cancelado su cita de " + fila.especialidad + " del "
+169 |             + fila.inicio.strftime("%d/%m/%Y") + " a las " + fila.inicio.strftime("%H:%M")
+170 |             + ". Ref. " + str(cita_id)
+    |                                       ^
+171 |         )
+172 |         s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
+    |
+help: Add trailing comma
+    |
+169 |             + fila.inicio.strftime("%d/%m/%Y") + " a las " + fila.inicio.strftime("%H:%M")
+    -             + ". Ref. " + str(cita_id)
+170 +             + ". Ref. " + str(cita_id),
+171 |         )
+    |
+
+ANN201 Missing return type annotation for public function `historial`
+   --> src/citas_api/servicio_citas.py:176:9
+    |
+174 |         s.quit()
+175 |
+176 |     def historial(self, telefono):
+    |         ^^^^^^^^^
+177 |         tel = telefono.replace(" ", "")
+178 |         with self.engine.connect() as conn:
+    |
+help: Add return type annotation
+
+D102 Missing docstring in public method
+   --> src/citas_api/servicio_citas.py:176:9
+    |
+174 |         s.quit()
+175 |
+176 |     def historial(self, telefono):
+    |         ^^^^^^^^^
+177 |         tel = telefono.replace(" ", "")
+178 |         with self.engine.connect() as conn:
+    |
+
+ANN001 Missing type annotation for function argument `telefono`
+   --> src/citas_api/servicio_citas.py:176:25
+    |
+174 |         s.quit()
+175 |
+176 |     def historial(self, telefono):
+    |                         ^^^^^^^^
+177 |         tel = telefono.replace(" ", "")
+178 |         with self.engine.connect() as conn:
+    |
+
+S608 Possible SQL injection vector through string-based query construction
+   --> src/citas_api/servicio_citas.py:181:21
+    |
+179 |               filas = conn.execute(
+180 |                   text(
+181 | /                     "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
+182 | |                     f" WHERE telefono = '{tel}' ORDER BY inicio"
+    | |________________________________________________________________^
+183 |                   )
+184 |               ).all()
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:182:65
+    |
+180 |                 text(
+181 |                     "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
+182 |                     f" WHERE telefono = '{tel}' ORDER BY inicio"
+    |                                                                 ^
+183 |                 )
+184 |             ).all()
+    |
+help: Add trailing comma
+    |
+181 |                     "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
+    -                     f" WHERE telefono = '{tel}' ORDER BY inicio"
+182 +                     f" WHERE telefono = '{tel}' ORDER BY inicio",
+183 |                 )
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:183:18
+    |
+181 |                     "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
+182 |                     f" WHERE telefono = '{tel}' ORDER BY inicio"
+183 |                 )
+    |                  ^
+184 |             ).all()
+185 |             resultado = []
+    |
+help: Add trailing comma
+    |
+182 |                     f" WHERE telefono = '{tel}' ORDER BY inicio"
+    -                 )
+183 +                 ),
+184 |             ).all()
+    |
+
+COM812 [*] Trailing comma missing
+   --> src/citas_api/servicio_citas.py:199:22
+    |
+197 |                         "fin": f.fin.isoformat(),
+198 |                         "estado": f.estado,
+199 |                     }
+    |                      ^
+200 |                 )
+201 |         return resultado
+    |
+help: Add trailing comma
+    |
+198 |                         "estado": f.estado,
+    -                     }
+199 +                     },
+200 |                 )
+    |
+
+Found 53 errors.
+[*] 13 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).
+
+== CÓDIGO DE SALIDA: 1
