@@ -13,8 +13,14 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 - **Qué me bloqueó y cómo lo resolví:** Al intentar abrir `http://localhost:8000` vi que el servicio escuchaba en el puerto `18000` (`Makefile`) y que la raíz `/` devolvía `404`; accedí a `http://localhost:18000/docs`, probé `GET /salud` (`200 OK`) y guardé la captura `C1.png`.
 
 ## Sesión 2 (Partes D a F)
-- **Qué hice:** Redacté el Plan de ACS en versión `0.1` (`docs/quality/PLAN-ACS.md`) con los requisitos de calidad medibles (`RC-1` a `RC-6`), marco normativo (RGPD, NIS2/CRA, ENS, AI Act), matriz RACI, Definition of Done, estrategia de pruebas, Quality Gates (`G0`–`G3`), línea base de métricas y tabla de riesgos. Documenté también el primer registro de decisión de arquitectura (`docs/adr/0001-estrategia-refactorizacion-y-gates.md`).
+- **Qué hice:** Redacté el Plan de ACS en versión `0.1` (`docs/quality/PLAN-ACS.md`) con los requisitos de calidad medibles (`RC-1` a `RC-6`), marco normativo (RGPD, NIS2/CRA, ENS, AI Act), matriz RACI, Definition of Done, estrategia de pruebas, Quality Gates (`G0`–`G3`), línea base de métricas y tabla de riesgos. Documenté el `ADR-0001` y desarrollé una suite de caracterización con particiones de equivalencia (EP) y valores frontera (BVA) en `tests/caracterizacion/test_caracterizacion_api.py`.
+- **Qué medí:** `24` pruebas de caracterización en verde (`E6`) alcanzando un `92%` de cobertura sobre el código heredado (`E7`).
 
 ## Sesión 3 (Partes G y H)
+- **Qué hice:** Refactoricé `citas-api` eliminando `src/citas_api/servicio_citas.py` y separando el sistema en 4 capas (`dominio`, `aplicacion`, `adaptadores` y `api`). Parametrizé todas las consultas SQL, corregí el solapamiento parcial de franjas horarias en `agenda.py`, creé dobles en memoria (`tests/unit/dobles.py`) y pruebas unitarias (`tests/unit/test_gestor_citas.py`), configuré contratos en `pyproject.toml` con `import-linter` y documenté el `ADR-0002`.
+- **Qué medí:** `28` pruebas en verde (24 de caracterización + 4 unitarias) con un `99%` de cobertura global y `100%` en `dominio`, `aplicacion` y `api` (`E8`), y `3` contratos de arquitectura cumplidos con `0` rotos (`E9`).
 
 ## Sesión 4 (Partes I y J)
+- **Qué hice:** Activé el gate local `G0` con `.pre-commit-config.yaml` (`ruff`, `gitleaks`, `import-linter`), configuré SonarQube Cloud (`sonar-project.properties`), definí reglas SAST propias en `.semgrep/reglas-reservasalud.yml`, activé el pipeline `.github/workflows/calidad.yml` (`G1` y `G2`), eliminé la dependencia vulnerable `python-multipart==0.0.17` recompilando `requirements.txt`, configuré `.github/CODEOWNERS` (`@gregorio-mg` y `@gmg331`) y documenté el `ADR-0003`.
+- **Qué medí:** Todos los hooks de `pre-commit` en verde (`E10`) y `requirements.txt` limpio sin `python-multipart` (`E11`).
+- **Qué me bloqueó y cómo lo resolví:** Al ejecutar `pre-commit` sin el entorno virtual activado falló el hook local `lint-imports` por no encontrar el binario en el `PATH`; activé `.venv` (`source .venv/bin/activate`) y corregí una línea de 108 caracteres en `infraestructura.py`, pasando todos los hooks con código `0`.
