@@ -20,3 +20,8 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 - **Qué hace (con mis palabras; línea a línea si es corto):**
 - **Evidencia de ejecución:**
 -->
+
+## Entrada 1 · Redacción de Plan de ACS v0.1, ADR-0001 y bitácora (Partes C y D)
+- **Herramienta y modelo:** Gemini (asistente de chat).
+- **Qué pedí:** Estructurar el Plan de ACS v0.1 (`docs/quality/PLAN-ACS.md`) con requisitos medibles `RC-1..RC-6` y gates `G0..G3`, y redactar el `ADR-0001` a partir de las métricas medidas en `E3`, `E4` y `E5`.
+- **Qué acepté, qué descarté y qué modifiqué:** Revisé y ajusté las métricas de línea base (53 hallazgos de Ruff, línea exacta de `servicio_citas.py:33` y versión `python-multipart==0.0.17`) y los roles del repositorio (`gregorio-mg` y `gmg331`) para que coincidieran exactamente con mis evidencias reales.
