@@ -26,3 +26,35 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.importlinter]
+root_packages = ["citas_api"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Dominio independiente de capas externas y frameworks"
+type = "forbidden"
+source_modules = ["citas_api.dominio"]
+forbidden_modules = [
+    "citas_api.aplicacion",
+    "citas_api.adaptadores",
+    "citas_api.api",
+    "fastapi",
+    "sqlalchemy",
+    "pydantic",
+]
+
+[[tool.importlinter.contracts]]
+name = "Arquitectura en capas estricta (api -> aplicacion -> dominio)"
+type = "layers"
+layers = [
+    "citas_api.api",
+    "citas_api.aplicacion",
+    "citas_api.dominio",
+]
+
+[[tool.importlinter.contracts]]
+name = "Adaptadores no dependen de la API HTTP"
+type = "forbidden"
+source_modules = ["citas_api.adaptadores"]
+forbidden_modules = ["citas_api.api", "fastapi"]

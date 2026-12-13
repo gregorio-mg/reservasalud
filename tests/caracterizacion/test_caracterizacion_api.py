@@ -52,8 +52,8 @@ def test_reservar_por_especialidad_calcula_duracion_y_asigna_medico(
 @pytest.mark.parametrize(
     ("hora", "minuto", "esperado"),
     [
-        (7, 45, 422),   # frontera inferior inválida
-        (8, 0, 201),    # frontera inferior válida
+        (7, 45, 422),  # frontera inferior inválida
+        (8, 0, 201),  # frontera inferior válida
         (12, 15, 201),  # múltiplo válido de 15 min
         (12, 10, 422),  # minuto no múltiplo de 15
         (19, 30, 201),  # frontera superior válida
@@ -70,8 +70,8 @@ def test_reservar_fronteras_horario_y_minutos(cliente, hora, minuto, esperado):
     "telefono",
     [
         "",
-        "12345678",      # 8 dígitos (frontera inválida)
-        "abcdefghi",     # no numérico
+        "12345678",  # 8 dígitos (frontera inválida)
+        "abcdefghi",  # no numérico
     ],
 )
 def test_reservar_rechaza_telefonos_invalidos(cliente, telefono):

@@ -1,0 +1,29 @@
+== EVIDENCIA E9 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=refactor/arquitectura-capas · commit=279f099 · hora=2026-12-13T22:29:43Z
+== QUÉ DEMUESTRA: Contratos de arquitectura verificados con import-linter
+== ORDEN: .venv/bin/lint-imports
+
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 21 files, 26 dependencies.
+-----------------------------------
+
+Dominio independiente de capas externas y frameworks KEPT
+Arquitectura en capas estricta (api -> aplicacion -> dominio) KEPT
+Adaptadores no dependen de la API HTTP KEPT
+
+Contracts: 3 kept, 0 broken.
+
+== CÓDIGO DE SALIDA: 0
