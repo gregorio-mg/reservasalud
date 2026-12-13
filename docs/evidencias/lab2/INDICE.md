@@ -12,3 +12,5 @@
 | E7 | Cobertura inicial sobre el código heredado | [E7_20261213T222147Z.txt](E7_20261213T222147Z.txt) | `1c98a98` |  |
 | E8 | Suite completa (unitarias + caracterización) con cobertura >= 80% tras refactorización | [E8_20261213T222938Z.txt](E8_20261213T222938Z.txt) | `279f099` |  |
 | E9 | Contratos de arquitectura verificados con import-linter | [E9_20261213T222943Z.txt](E9_20261213T222943Z.txt) | `279f099` |  |
+| E10 | Pre-commit (G0) ejecutado sobre todo el repositorio en verde | [E10_20261213T223745Z.txt](E10_20261213T223745Z.txt) | `97c6497` |  |
+| E11 | Dependencia vulnerable python-multipart eliminada y requirements.txt recompilado | [E11_20261213T224932Z.txt](E11_20261213T224932Z.txt) | `97c6497` |  |

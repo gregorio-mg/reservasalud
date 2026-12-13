@@ -1,0 +1,19 @@
+rules:
+  - id: reservasalud-sql-fstring-o-concatenacion
+    message: >
+      No construyas consultas SQL mediante f-strings o concatenación en text().
+      Usa parámetros enlazados (:param) para evitar inyección SQL (RC-1).
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: sqlalchemy.text(f"...")
+      - pattern: text(f"...")
+      - pattern: text($A + $B)
+
+  - id: reservasalud-credencial-bd-hardcodeada
+    message: >
+      No incluyas credenciales de base de datos por defecto en el código fuente (RC-3).
+      Lee DATABASE_URL desde el entorno.
+    severity: ERROR
+    languages: [python]
+    pattern-regex: "postgresql(\\+psycopg)?://[^:\\s]+:[^@\\s]+@"

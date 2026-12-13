@@ -70,7 +70,8 @@ class RepositorioPostgres:
         with self.engine.connect() as conn:
             filas = conn.execute(
                 text(
-                    "SELECT id, nombre, especialidad FROM profesionales WHERE especialidad = :e ORDER BY id"
+                    "SELECT id, nombre, especialidad FROM profesionales"
+                    " WHERE especialidad = :e ORDER BY id"
                 ),
                 {"e": especialidad},
             ).all()

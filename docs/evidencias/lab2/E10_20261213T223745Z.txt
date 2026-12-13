@@ -1,0 +1,16 @@
+== EVIDENCIA E10 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=chore/quality-gates · commit=97c6497 · hora=2026-12-13T22:37:46Z
+== QUÉ DEMUESTRA: Pre-commit (G0) ejecutado sobre todo el repositorio en verde
+== ORDEN: pre-commit run --all-files
+
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...............................................................Passed
+check toml...............................................................Passed
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+Detect hardcoded secrets.................................................Passed
+Contratos de arquitectura (import-linter)................................Passed
+
+== CÓDIGO DE SALIDA: 0

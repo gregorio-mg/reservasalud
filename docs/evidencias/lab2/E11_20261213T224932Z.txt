@@ -1,0 +1,11 @@
+== EVIDENCIA E11 · alumno=E036 · repo=gregorio-mg/reservasalud · rama=chore/quality-gates · commit=97c6497 · hora=2026-12-13T22:49:32Z
+== QUÉ DEMUESTRA: Dependencia vulnerable python-multipart eliminada y requirements.txt recompilado
+== ORDEN: bash -c grep -E "^(fastapi|starlette|python-multipart|sqlalchemy|psycopg|pydantic)==" requirements.txt || true
+
+fastapi==0.165.0
+psycopg==3.3.9
+pydantic==2.14.4
+sqlalchemy==2.1.9
+starlette==1.10.0
+
+== CÓDIGO DE SALIDA: 0
